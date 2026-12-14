@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "split_manifest": "configs/wallhack_raw_splits_v1.json",
+  "raw_window_size_packets": 400,
+  "raw_window_stride_packets": 400,
+  "shape": [52, 400],
+  "csi_policy": "Accept complete finite 52 L-LTF subcarriers; the four 128-integer packets contain these. Reject missing or nonfinite selected values. No imputation or timestamp sorting.",
+  "normalization": "single scalar mean and standard deviation of raw amplitude, fitted on source train windows only",
+  "primary_enhancement": "median_center",
+  "comparison_enhancement": "rolling_mean",
+  "rolling_width_packets": 25,
+  "enhancement_scale": "divide signed residual by the same source-train raw amplitude standard deviation",
+  "seed": 20261211,
+  "method_selection": "fixed before target-domain inspection; source-only diagnostic comparison is descriptive"
+}

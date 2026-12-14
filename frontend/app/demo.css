@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-slate-950 text-slate-100 antialiased; }
+  select { @apply w-full rounded-lg border border-slate-600 bg-slate-950 p-2.5 text-slate-100 sm:w-auto; }
+  button:focus-visible, select:focus-visible, a:focus-visible { @apply outline outline-2 outline-offset-4 outline-cyan-300; }
+  code { @apply break-all text-slate-300; }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "split_manifest": "configs/wallhack_raw_splits_v1.json",
+  "preprocessing_config": "configs/phase3_preprocessing_v1.json",
+  "transfers": ["LOS_to_NLOS", "NLOS_to_LOS", "BQ_to_PIFA", "PIFA_to_BQ"],
+  "seeds": [42, 43, 44],
+  "device": "cpu",
+  "torch_threads": 4,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "checkpoint_selection": "max source validation macro-F1; tie-break minimum source validation loss",
+  "augmentation": {"max_shift_packets": 10, "noise_std_normalized": 0.02},
+  "rolling_width_packets": 25,
+  "variants": [
+    {"name": "original", "view": "original", "width": 1, "augmentation": false},
+    {"name": "enhanced_median", "view": "median", "width": 1, "augmentation": false},
+    {"name": "fusion_median", "view": "fusion_median", "width": 1, "augmentation": false},
+    {"name": "original_aug", "view": "original", "width": 1, "augmentation": true},
+    {"name": "enhanced_rolling", "view": "rolling", "width": 1, "augmentation": false},
+    {"name": "fusion_rolling", "view": "fusion_rolling", "width": 1, "augmentation": false},
+    {"name": "original_wide", "view": "original", "width": 2, "augmentation": false}
+  ],
+  "output_dir": "outputs/phase5_comparison_v1"
+}

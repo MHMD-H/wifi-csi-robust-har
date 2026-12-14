@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "transfer": "LOS_to_NLOS",
+  "split_manifest": "configs/wallhack_raw_splits_v1.json",
+  "preprocessing_config": "configs/phase3_preprocessing_v1.json",
+  "view": "original",
+  "model": "OriginalViewCNN",
+  "num_classes": 3,
+  "seed": 42,
+  "device": "cpu",
+  "torch_threads": 4,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "checkpoint_selection": "max source validation macro-F1, tie-break min source validation loss",
+  "output_dir": "outputs/phase4_baseline_los_to_nlos_seed42"
+}
